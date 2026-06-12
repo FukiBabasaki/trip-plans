@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>軽井沢 1泊2日 モデルコース</title>
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#2b2b2b; --muted:#7a7570;
+  --accent:#3f7d5a;            /* karuizawa forest green */
+  --accent-soft:#e4efe7; --line:#e7e2da; --radius:16px;
+  --shadow:0 4px 18px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Yu Gothic",-apple-system,"Segoe UI",sans-serif;line-height:1.7;}
+.trip-header{padding:34px 20px 28px;text-align:center;background:var(--surface);border-bottom:1px solid var(--line);}
+.trip-header h1{margin:0 0 8px;font-size:1.7rem;letter-spacing:.04em;}
+.trip-meta{margin:0;color:var(--muted);font-size:.95rem;}
+.trip-note{max-width:680px;margin:14px auto 0;color:var(--muted);font-size:.83rem;line-height:1.6;background:var(--accent-soft);
+  border-radius:12px;padding:10px 14px;text-align:left;}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px;}
+.course-tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  padding:12px;background:var(--bg);border-bottom:1px solid var(--line);}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:9px 16px;border-radius:999px;
+  font-size:.92rem;cursor:pointer;transition:.15s;}
+.tab.is-active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.course-panel{display:none;} .course-panel.is-active{display:block;}
+.course-intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px 18px;margin:6px 0 8px;}
+.course-intro h2{margin:0 0 4px;font-size:1.25rem;}
+.course-intro p{margin:0;color:var(--muted);font-size:.9rem;}
+.course-intro .incl{margin-top:8px;font-size:.82rem;color:#444;}
+.day-head{display:flex;align-items:center;gap:12px;margin:30px 0 16px;font-size:1.2rem;}
+.day-badge{background:var(--ink);color:#fff;font-size:.72rem;letter-spacing:.1em;padding:4px 10px;border-radius:6px;}
+.spot-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  overflow:hidden;margin:0;}
+.spot-time{font-weight:700;color:var(--accent);padding:12px 16px 0;font-size:.95rem;}
+.spot-img{width:100%;height:200px;object-fit:cover;display:block;margin-top:8px;background:var(--accent-soft);}
+.spot-body{padding:14px 18px 18px;}
+.spot-cat{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.72rem;padding:3px 9px;
+  border-radius:6px;margin-bottom:6px;}
+.spot-name{margin:0 0 6px;font-size:1.15rem;}
+.spot-desc{margin:0 0 8px;color:#444;}
+.spot-do{margin:0 0 12px;color:#444;font-size:.93rem;}
+.map-link{display:inline-block;color:var(--accent);text-decoration:none;font-weight:600;font-size:.9rem;
+  border-bottom:1px solid var(--accent-soft);}
+.transit{margin:10px auto;max-width:90%;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;
+  padding:10px 14px;font-size:.88rem;}
+.transit-main{font-weight:700;color:var(--ink);}
+.transit-detail{color:var(--muted);margin-top:2px;}
+.transit-warn{color:#9a3412;margin-top:6px;font-size:.84rem;}
+.transit-shuttle{color:#166534;margin-top:6px;font-size:.84rem;font-weight:600;}
+.alt-wrap{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;}
+.alt-label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;margin-bottom:6px;}
+.alt{display:block;color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:8px;background:var(--bg);
+  margin-bottom:6px;font-size:.9rem;}
+.alt:hover{background:var(--accent-soft);}
+.footer{max-width:760px;margin:0 auto;padding:0 16px 48px;color:var(--muted);font-size:.78rem;line-height:1.7;}
+.footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+  <header class="trip-header">
+    <h1>軽井沢 1泊2日 モデルコース</h1>
+    <p class="trip-meta">📅 1泊2日 ・ 🏨 軽井沢マリオットホテル ・ 🚃 ホテルシャトル＋公共交通</p>
+    <p class="trip-note">🕙 1日目 10:10 軽井沢駅着 ／ 2日目 14:30 軽井沢駅発。テーマ別に2コースを用意しました（合わせると全希望スポットを網羅）。<br>
+    ⚠️ マリオット無料シャトルは<strong>駅南口発が14:00始発</strong>（午前は駅→ホテル運行なし）。1日目は観光してから夕方チェックインが基本です。繁忙期はシャトルが中軽井沢駅⇔ホテルのみになる場合あり（その際はしなの鉄道で1駅・¥231）。</p>
+  </header>
+
+  <nav class="course-tabs" role="tablist">
+    <button class="tab is-active" data-target="course-1">🏔️ A：白糸の滝＆旧軽井沢</button>
+    <button class="tab" data-target="course-2">🌲 B：森とアート、のんびり</button>
+  </nav>
+
+  <main>
+
+  <!-- ===================== COURSE A ===================== -->
+  <section class="course-panel is-active" id="course-1">
+    <div class="course-intro">
+      <h2>🏔️ コースA「白糸の滝＆旧軽井沢 満喫」</h2>
+      <p>軽井沢を代表する絶景・白糸の滝と、旧軽井沢の街歩きを楽しむ王道プラン。</p>
+      <p class="incl">含む：白糸の滝・川上庵 本店・旧軽井沢銀座・雲場池／2日目 ムーゼの森・プリンスプラザ　※ハルニレテラスは省略</p>
+    </div>
+
+    <h2 class="day-head"><span class="day-badge">DAY 1</span> 到着 → 白糸の滝 → 旧軽井沢</h2>
+
+    <article class="spot-card">
+      <div class="spot-time">10:10</div>
+      <div class="spot-body">
+        <div class="spot-cat">スタート</div>
+        <h3 class="spot-name">軽井沢駅 着</h3>
+        <p class="spot-desc">北陸新幹線で到着。大きな荷物は駅構内またはプリンスプラザのコインロッカーへ預け、身軽に出発。白糸の滝行きバスは<strong>北口2番のりば</strong>から出ます。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> 荷物を預け、北口へ移動してバスの列に並ぶ。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=軽井沢駅" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚌 約25分 ・ ¥720 ・ 乗換0回</div>
+      <div class="transit-detail">草軽交通バス（草津温泉／北軽井沢方面）軽井沢駅北口2番のりば → 白糸の滝。10:20発・10:30発など ／ 出典: 草軽交通・NAVITIME</div>
+      <div class="transit-warn">⚠️ バス降車後、滝まで徒歩約5分。戻りの最終は白糸の滝発16:50頃。本数が限られるので帰り時刻を先に確認。</div>
+    </div>
+
+    <article class="spot-card">
+      <div class="spot-time">10:45</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Karuizawa_shiraito-no-taki03s3200.jpg?width=900" alt="白糸の滝" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">観光・絶景</div>
+        <h3 class="spot-name">白糸の滝</h3>
+        <p class="spot-desc">高さ3m・幅70mにわたり、地下水が湾曲した岩肌から無数の細い糸のように流れ落ちる軽井沢のシンボル。夏でもひんやり涼しく、新緑・苔の緑が美しいマイナスイオンスポット。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> 滝の前で記念撮影、周囲の遊歩道を散策（滞在30〜45分が目安）。売店で軽食やソフトクリームも。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=白糸の滝 軽井沢" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚌 約20分 ・ 乗換0回</div>
+      <div class="transit-detail">草軽交通バス（軽井沢駅方面）白糸の滝 → 旧軽井沢で下車。11:46発など ／ 出典: 草軽交通・NAVITIME</div>
+      <div class="transit-warn">⚠️ 運賃は下車区間により異なる（軽井沢駅まで¥720）。旧軽井沢下車分は乗車時に確認＝要確認。</div>
+    </div>
+
+    <article class="spot-card meal">
+      <div class="spot-time">12:15 ・ 昼食</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Old_Karuizawa_ginza02s3200.jpg?width=900" alt="川上庵 本店" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">🍴 ランチ（おすすめ）</div>
+        <h3 class="spot-name">軽井沢 川上庵 本店</h3>
+        <p class="spot-desc">旧軽井沢の人気そばダイニング。コシのある手打ち蕎麦と信州の地酒・ワインが評判で、行列の絶えない名店。天せいろや鴨せいろが定番（11:00〜22:00／無休）。土日祝は混雑、平日でも昼は20分ほど並ぶことも。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=軽井沢 川上庵 本店" target="_blank" rel="noopener">📍 Googleマップ</a>
+        <div class="alt-wrap">
+          <div class="alt-label">他の候補</div>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=ベーカリー&レストラン沢村 旧軽井沢" target="_blank" rel="noopener"><strong>ベーカリー&レストラン 沢村 旧軽井沢</strong> — 焼きたてパン＆洋食・テラス席（〜2,000円台）</a>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=NEMOTO.LABO 旧軽井沢銀座" target="_blank" rel="noopener"><strong>NEMOTO.LABO</strong> — 旧軽銀座のフレンチビストロ（ランチ2,000〜3,000円台）</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚶 徒歩すぐ</div>
+      <div class="transit-detail">川上庵 → 旧軽井沢銀座通りはすぐ目の前。</div>
+    </div>
+
+    <article class="spot-card">
+      <div class="spot-time">13:15</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Old_Karuizawa_ginza01s3200.jpg?width=900" alt="旧軽井沢銀座" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">街歩き・食べ歩き</div>
+        <h3 class="spot-name">旧軽井沢銀座通り</h3>
+        <p class="spot-desc">軽井沢観光のメインストリート。約500mの通りにベーカリー、ジャム、ソーセージ、カフェ、雑貨店が軒を連ねる。ミカドコーヒーのモカソフト、腸詰屋のソーセージ、沢屋のジャムが名物。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> 食べ歩きとお土産探し。教会めぐりや路地散策も。滞在1時間〜。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=旧軽井沢銀座通り" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚶 約15分</div>
+      <div class="transit-detail">旧軽井沢銀座の入口付近 → 雲場池。木立の中の小道を歩く。</div>
+    </div>
+
+    <article class="spot-card">
+      <div class="spot-time">14:30</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kumoba-ike03s2048.jpg?width=900" alt="雲場池" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">観光・自然</div>
+        <h3 class="spot-name">雲場池（くもばいけ）</h3>
+        <p class="spot-desc">「スワンレイク」とも呼ばれる細長い池。水面に映る木々が美しく、新緑・紅葉の名所。池の周囲に1周約20分の遊歩道が整備され、散歩に最適。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> 遊歩道を一周（約20分）。水鏡の風景を撮影。ベンチでひと休み。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=雲場池 軽井沢" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚶 約20分（または西武バスで軽井沢駅へ）→ 🚐 無料シャトル 約15分</div>
+      <div class="transit-detail">雲場池 → 軽井沢駅南口。駅南口からマリオット無料シャトルでホテルへ ／ 出典: 軽井沢マリオット公式</div>
+      <div class="transit-shuttle">🚐 無料シャトル: 軽井沢駅南口発 16:00 / 17:00（駅南口発は14:00始発・約15分）。黒のマリオットバスが目印。</div>
+    </div>
+
+    <article class="spot-card meal">
+      <div class="spot-time">18:30 ・ 夕食</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jacques_Lameloise%2C_escab%C3%A8che_d%27%C3%A9crevisses_sur_gaspacho_d%27asperge_et_cresson.jpg?width=900" alt="ホテルのコースディナー" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">🍷 ディナー（予約済み）</div>
+        <h3 class="spot-name">軽井沢マリオットホテル コースディナー</h3>
+        <p class="spot-desc">ホテル館内レストラン（Grill &amp; Dining G など）で信州の食材を使ったコースを。チェックイン後はゆっくり温泉や館内で過ごして、夜はホテルのディナーを満喫。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=軽井沢マリオットホテル" target="_blank" rel="noopener">📍 Googleマップ</a>
+        <div class="alt-wrap">
+          <div class="alt-label">もしホテル外で食べるなら（参考）</div>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=軽井沢 川上庵 本店" target="_blank" rel="noopener"><strong>川上庵 本店</strong> — 夜は一品料理＆地酒も充実（〜22:00）</a>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=エルミタージュ ドゥ タムラ 軽井沢" target="_blank" rel="noopener"><strong>エルミタージュ ドゥ タムラ</strong> — 軽井沢を代表するフレンチ（要予約・高価格帯）</a>
+        </div>
+      </div>
+    </article>
+
+    <h2 class="day-head"><span class="day-badge">DAY 2</span> ムーゼの森 → プリンスプラザ → 出発</h2>
+
+    <article class="spot-card">
+      <div class="spot-time">9:45</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Karuizawa_yachonomori02s1200.jpg?width=900" alt="ムーゼの森" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">アート・ミュージアム</div>
+        <h3 class="spot-name">ムーゼの森（絵本の森美術館＋エルツおもちゃ博物館）</h3>
+        <p class="spot-desc">塩沢の森に広がるミュージアムパーク。<strong>軽井沢絵本の森美術館</strong>では世界の絵本原画やピーターラビットの企画展、<strong>エルツおもちゃ博物館</strong>ではドイツ・エルツ地方の木工おもちゃを展示。森の散策路や絵本図書館、ミュージアムショップも。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> 2館をめぐり、森を散策（滞在1.5〜2時間）。ショップで木のおもちゃや絵本のおみやげ探し。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ムーゼの森 軽井沢絵本の森美術館" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚕 タクシー約10〜15分（または町内循環バス ¥100）</div>
+      <div class="transit-detail">ムーゼの森（塩沢） → 軽井沢駅。ホテル→ムーゼの森は朝タクシー約5〜10分 ／ 出典: 軽井沢町内循環バス（東・南廻り線）</div>
+      <div class="transit-warn">⚠️ 町内循環バスは本数が少ないため発車時刻＝要確認。確実に間に合わせたいならタクシー推奨。6月の開館は9:30〜17:00（最終入館16:30）。</div>
+    </div>
+
+    <article class="spot-card meal">
+      <div class="spot-time">12:00 ・ 昼食＋買い物</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Karuizawa_Prince_Shopping_Plaza_-_Karuizawa%2C_Japan_-_DSC02056.JPG?width=900" alt="軽井沢・プリンスショッピングプラザ" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">🍴 ランチ（おすすめ）・ショッピング</div>
+        <h3 class="spot-name">軽井沢・プリンスショッピングプラザ</h3>
+        <p class="spot-desc">軽井沢駅南口すぐ（徒歩3分）の巨大アウトレット。約240店舗のブランドショップに加え、フードコートやレストラン、軽井沢味の街も。<strong>出発直前まで遊べる立地</strong>なので、ランチ＋お買い物＋お土産を一気に。10:00〜19:00。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=軽井沢プリンスショッピングプラザ" target="_blank" rel="noopener">📍 Googleマップ</a>
+        <div class="alt-wrap">
+          <div class="alt-label">2日目ランチ・他の候補</div>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=軽井沢 川上庵 本店" target="_blank" rel="noopener"><strong>川上庵 本店</strong> — 旧軽井沢の人気そば（駅から少し離れるので時間に余裕がある時）</a>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=ベーカリー&レストラン沢村 旧軽井沢" target="_blank" rel="noopener"><strong>ベーカリー&レストラン 沢村 旧軽井沢</strong> — 焼きたてパン＆洋食・テラス席</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚶 徒歩約3分</div>
+      <div class="transit-detail">プリンスショッピングプラザ → 軽井沢駅南口。</div>
+    </div>
+
+    <article class="spot-card">
+      <div class="spot-time">14:30</div>
+      <div class="spot-body">
+        <div class="spot-cat">ゴール</div>
+        <h3 class="spot-name">軽井沢駅 発</h3>
+        <p class="spot-desc">お土産を持って新幹線へ。おつかれさまでした！</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=軽井沢駅" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== COURSE B ===================== -->
+  <section class="course-panel" id="course-2">
+    <div class="course-intro">
+      <h2>🌲 コースB「森とアート、のんびり軽井沢」</h2>
+      <p>星野エリアのハルニレテラスと美術館をゆったり巡る、移動少なめのリラックスプラン。</p>
+      <p class="incl">含む：ハルニレテラス・せきれい橋 川上庵・ムーゼの森／2日目 旧軽井沢銀座・雲場池・プリンスプラザ　※白糸の滝は省略</p>
+    </div>
+
+    <h2 class="day-head"><span class="day-badge">DAY 1</span> 到着 → 星野エリア → ムーゼの森</h2>
+
+    <article class="spot-card">
+      <div class="spot-time">10:10</div>
+      <div class="spot-body">
+        <div class="spot-cat">スタート</div>
+        <h3 class="spot-name">軽井沢駅 着</h3>
+        <p class="spot-desc">荷物をコインロッカーへ預け、しなの鉄道で中軽井沢へ1駅。ハルニレテラスのある星野エリアへ向かいます。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> しなの鉄道のりばへ移動（軽井沢始発・長野方面）。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=軽井沢駅" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚃 4分 ・ ¥231 ・ 乗換0回</div>
+      <div class="transit-detail">しなの鉄道（長野行）軽井沢 → 中軽井沢。09:59発／10:51発など ／ 出典: norikae（Yahoo!乗換）</div>
+      <div class="transit-warn">⚠️ 中軽井沢駅からハルニレテラスへは徒歩約17分、または西武バスで星野温泉方面へ。</div>
+    </div>
+
+    <article class="spot-card">
+      <div class="spot-time">10:40</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/160730_Harunire_Terrace_Karuizawa_Nagano_pref_Japan03n.jpg?width=900" alt="ハルニレテラス" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">街歩き・自然</div>
+        <h3 class="spot-name">ハルニレテラス（軽井沢星野エリア）</h3>
+        <p class="spot-desc">100本以上のハルニレの木立と湯川のせせらぎの中に、レストラン・カフェ・雑貨店など16の小さなお店が点在する「森の小さな街」。ウッドデッキの遊歩道が心地よく、軽井沢らしい時間が流れる人気スポット。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> 川沿いの散策、カフェやベーカリー巡り、雑貨ショッピング。隣接の「トンボの湯」で立ち寄り湯も。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ハルニレテラス 軽井沢" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚶 施設内すぐ</div>
+      <div class="transit-detail">せきれい橋 川上庵はハルニレテラス内。</div>
+    </div>
+
+    <article class="spot-card meal">
+      <div class="spot-time">12:00 ・ 昼食</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/160730_Harunire_Terrace_Karuizawa_Nagano_pref_Japan02n.jpg?width=900" alt="せきれい橋 川上庵" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">🍴 ランチ（おすすめ）</div>
+        <h3 class="spot-name">せきれい橋 川上庵</h3>
+        <p class="spot-desc">ハルニレテラス内にある川上庵の支店。川のせせらぎと春楡の林を眺めるテラス席が人気で、手打ち蕎麦と信州の地酒・ワインを少量ずつ楽しめる限定ランチセットも。本店同様の確かな味を森の中で。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=せきれい橋 川上庵 ハルニレテラス" target="_blank" rel="noopener">📍 Googleマップ</a>
+        <div class="alt-wrap">
+          <div class="alt-label">同じハルニレテラス内の他の候補</div>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=イルソーニョ ハルニレテラス 軽井沢" target="_blank" rel="noopener"><strong>イル・ソーニョ</strong> — 本格イタリアン。こだわり野菜のパスタ・ピザ</a>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=村民食堂 軽井沢 星野エリア" target="_blank" rel="noopener"><strong>村民食堂</strong> — 信州の食材を使った定食をカジュアルに</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚕 タクシー約10分</div>
+      <div class="transit-detail">星野エリア（ハルニレテラス） → ムーゼの森（塩沢）。</div>
+    </div>
+
+    <article class="spot-card">
+      <div class="spot-time">13:45</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Karuizawa_yachonomori02s1200.jpg?width=900" alt="ムーゼの森" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">アート・ミュージアム</div>
+        <h3 class="spot-name">ムーゼの森（絵本の森美術館＋エルツおもちゃ博物館）</h3>
+        <p class="spot-desc">塩沢の森に広がるミュージアムパーク。<strong>軽井沢絵本の森美術館</strong>では世界の絵本原画や企画展、<strong>エルツおもちゃ博物館</strong>ではドイツ・エルツ地方の木工おもちゃを展示。森の散策路や絵本図書館も充実し、ゆっくり過ごせる。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> 2館をじっくり鑑賞し、森を散策（滞在2時間〜）。ショップで木のおもちゃや絵本探し。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ムーゼの森 軽井沢絵本の森美術館" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚕 タクシー約5〜10分（または🚐 無料シャトル）</div>
+      <div class="transit-detail">ムーゼの森 → 軽井沢マリオットホテル。チェックインしてゆっくり ／ 出典: 軽井沢マリオット公式</div>
+      <div class="transit-shuttle">🚐 無料シャトル: ホテル⇔軽井沢駅南口は約15分。ムーゼの森から直接ならタクシーが確実。</div>
+    </div>
+
+    <article class="spot-card meal">
+      <div class="spot-time">18:30 ・ 夕食</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jacques_Lameloise%2C_escab%C3%A8che_d%27%C3%A9crevisses_sur_gaspacho_d%27asperge_et_cresson.jpg?width=900" alt="ホテルのコースディナー" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">🍷 ディナー（予約済み）</div>
+        <h3 class="spot-name">軽井沢マリオットホテル コースディナー</h3>
+        <p class="spot-desc">ホテル館内レストランで信州の食材を使ったコースを。日中たっぷり歩いた後は、温泉と館内でのんびりして夜のディナーへ。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=軽井沢マリオットホテル" target="_blank" rel="noopener">📍 Googleマップ</a>
+        <div class="alt-wrap">
+          <div class="alt-label">もしホテル外で食べるなら（参考）</div>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=村民食堂 軽井沢 星野エリア" target="_blank" rel="noopener"><strong>村民食堂</strong> — 星野エリアで気軽に信州定食（夜営業）</a>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=イルソーニョ ハルニレテラス 軽井沢" target="_blank" rel="noopener"><strong>イル・ソーニョ</strong> — ハルニレテラスのイタリアンで夜ごはん</a>
+        </div>
+      </div>
+    </article>
+
+    <h2 class="day-head"><span class="day-badge">DAY 2</span> 旧軽井沢 → 雲場池 → プリンスプラザ</h2>
+
+    <div class="transit">
+      <div class="transit-main">🚐 無料シャトル 約15分</div>
+      <div class="transit-detail">朝食・チェックアウト後、マリオット無料シャトルで軽井沢駅へ。ホテル発 11:00（9:00/10:00/12:00便もあり） ／ 出典: 軽井沢マリオット公式</div>
+      <div class="transit-shuttle">🚐 無料シャトル: ホテル発 9:00 / 10:00 / 11:00 / 12:00 → 軽井沢駅南口。</div>
+    </div>
+
+    <article class="spot-card">
+      <div class="spot-time">10:30</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Old_Karuizawa_ginza01s3200.jpg?width=900" alt="旧軽井沢銀座" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">街歩き・食べ歩き</div>
+        <h3 class="spot-name">旧軽井沢銀座通り</h3>
+        <p class="spot-desc">軽井沢観光のメインストリート。ベーカリー、ジャム、ソーセージ、カフェ、雑貨店が約500mに連なる。ミカドコーヒーのモカソフトや沢屋のジャムなど名物も多数。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> 食べ歩きとお土産探し。軽井沢駅からは徒歩約20分、または西武バスで「旧軽井沢」下車。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=旧軽井沢銀座通り" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚶 約15分</div>
+      <div class="transit-detail">旧軽井沢銀座の入口付近 → 雲場池。</div>
+    </div>
+
+    <article class="spot-card">
+      <div class="spot-time">11:15</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kumoba-ike03s2048.jpg?width=900" alt="雲場池" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">観光・自然</div>
+        <h3 class="spot-name">雲場池（くもばいけ）</h3>
+        <p class="spot-desc">水面に木々が映り込む細長い池。1周約20分の遊歩道があり、新緑・紅葉の名所として知られる軽井沢の定番散策スポット。</p>
+        <p class="spot-do">👣 <strong>過ごし方:</strong> 遊歩道を一周（約20分）して写真撮影。旧軽井沢とセットで歩ける距離。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=雲場池 軽井沢" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚶 約20分（または西武バスで軽井沢駅へ）</div>
+      <div class="transit-detail">雲場池 → 軽井沢駅南口 → プリンスショッピングプラザ（駅南口すぐ）。</div>
+    </div>
+
+    <article class="spot-card meal">
+      <div class="spot-time">12:30 ・ 昼食＋買い物</div>
+      <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Karuizawa_Prince_Shopping_Plaza_-_Karuizawa%2C_Japan_-_DSC02056.JPG?width=900" alt="軽井沢・プリンスショッピングプラザ" loading="lazy">
+      <div class="spot-body">
+        <div class="spot-cat">🍴 ランチ（おすすめ）・ショッピング</div>
+        <h3 class="spot-name">軽井沢・プリンスショッピングプラザ</h3>
+        <p class="spot-desc">軽井沢駅南口すぐの巨大アウトレット。約240店舗とフードコート・レストラン・軽井沢味の街がそろい、<strong>14:30の出発直前まで</strong>ランチ＆お買い物＆お土産を満喫できる。10:00〜19:00。</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=軽井沢プリンスショッピングプラザ" target="_blank" rel="noopener">📍 Googleマップ</a>
+        <div class="alt-wrap">
+          <div class="alt-label">2日目ランチ・他の候補</div>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=軽井沢 川上庵 本店" target="_blank" rel="noopener"><strong>川上庵 本店</strong> — 旧軽井沢で先にそばランチにしてから駅へ戻るのも◎</a>
+          <a class="alt" href="https://www.google.com/maps/search/?api=1&query=ベーカリー&レストラン沢村 旧軽井沢" target="_blank" rel="noopener"><strong>ベーカリー&レストラン 沢村 旧軽井沢</strong> — 焼きたてパン＆洋食・テラス席</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="transit">
+      <div class="transit-main">🚶 徒歩約3分</div>
+      <div class="transit-detail">プリンスショッピングプラザ → 軽井沢駅南口。</div>
+    </div>
+
+    <article class="spot-card">
+      <div class="spot-time">14:30</div>
+      <div class="spot-body">
+        <div class="spot-cat">ゴール</div>
+        <h3 class="spot-name">軽井沢駅 発</h3>
+        <p class="spot-desc">お土産を持って新幹線へ。おつかれさまでした！</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=軽井沢駅" target="_blank" rel="noopener">📍 Googleマップで見る</a>
+      </div>
+    </article>
+  </section>
+
+  </main>
+
+  <div class="footer">
+    <p>※ 交通の所要時間・運賃・時刻は調査時点の情報です（出典: 草軽交通／NAVITIME／norikae(Yahoo!乗換)／軽井沢マリオット公式／軽井沢町内循環バス）。ダイヤは季節・年により変わるため、おでかけ前に最新の時刻表をご確認ください。「要確認」表記の項目は当日に現地でご確認を。</p>
+    <p>シャトルバスは席数に限りがあり、繁忙期は軽井沢駅⇔ホテルの運行が中軽井沢駅⇔ホテルのみになる場合があります（その際はしなの鉄道で軽井沢⇔中軽井沢を移動・¥231）。</p>
+  </div>
+
+  <script>
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('is-active'));
+    document.querySelectorAll('.course-panel').forEach(p=>p.classList.remove('is-active'));
+    t.classList.add('is-active');
+    document.getElementById(t.dataset.target).classList.add('is-active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+  </script>
+</body>
+</html>
